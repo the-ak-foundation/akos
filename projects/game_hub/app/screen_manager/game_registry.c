@@ -54,6 +54,9 @@
 #if GAME_HUB_ENABLE_CAT_DOG
 #include "cat_dog_game.h"
 #endif
+#if GAME_HUB_ENABLE_NO_BRAKE
+#include "no_brake_game.h"
+#endif
 #if GAME_HUB_ENABLE_MINI_CLOCK
 #include "mini_clock_game.h"
 #endif
@@ -165,6 +168,9 @@ _Static_assert(sizeof(eleven_meter_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
 #if GAME_HUB_ENABLE_CAT_DOG
 _Static_assert(sizeof(cat_dog_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "Cat vs Dog context too large");
 #endif
+#if GAME_HUB_ENABLE_NO_BRAKE
+_Static_assert(sizeof(no_brake_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "No Brake context too large");
+#endif
 #if GAME_HUB_ENABLE_MINI_CLOCK
 _Static_assert(sizeof(mini_clock_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
                "Mini Clock context too large");
@@ -219,6 +225,10 @@ static const game_entry_t game_table[] = {
 #if GAME_HUB_ENABLE_CAT_DOG
     {"CAT VS DOG", game_menu_icon_cat_dog, 16u, 16u, 2u, sizeof(cat_dog_game_t), cat_dog_game_init,
      cat_dog_game_deinit, cat_dog_game_update, cat_dog_game_draw, NULL, cat_dog_game_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_NO_BRAKE
+    {"NO BRAKE", game_menu_icon_no_brake, 16u, 16u, 2u, sizeof(no_brake_game_t), no_brake_game_init,
+     no_brake_game_deinit, no_brake_game_update, no_brake_game_draw, NULL, no_brake_game_wants_menu},
 #endif
 #if GAME_HUB_ENABLE_MINI_CLOCK
     {"MINI CLOCK", game_menu_icon_mini_clock, 16u, 16u, 2u, sizeof(mini_clock_game_t),

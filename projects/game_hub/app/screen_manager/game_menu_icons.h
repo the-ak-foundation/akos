@@ -29,6 +29,7 @@ extern const uint8_t game_menu_icon_zomwar[32];
 extern const uint8_t game_menu_icon_eleven_meter[32];
 extern const uint8_t game_menu_icon_cat_dog[32];
 extern const uint8_t game_menu_icon_mini_clock[32];
+extern const uint8_t game_menu_icon_no_brake[32];
 extern const uint8_t game_menu_icon_auto_snake[32];
 extern const uint8_t game_menu_icon_bitmap_viewer[32];
 extern const uint8_t game_menu_icon_town_map[32];

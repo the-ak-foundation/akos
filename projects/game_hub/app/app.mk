@@ -29,6 +29,9 @@ endif
 ifeq ($(strip $(GAME_HUB_ENABLE_CAT_DOG)),1)
 include ./app/games/cat_dog/cat_dog.mk
 endif
+ifeq ($(strip $(GAME_HUB_ENABLE_NO_BRAKE)),1)
+include ./app/games/no_brake/no_brake.mk
+endif
 ifeq ($(strip $(GAME_HUB_ENABLE_MINI_CLOCK)),1)
 include ./app/games/mini_clock/mini_clock.mk
 endif
