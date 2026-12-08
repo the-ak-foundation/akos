@@ -20,6 +20,18 @@ endif
 ifeq ($(strip $(GAME_HUB_ENABLE_DINO_RUNNER)),1)
 include ./app/games/dino_runner/dino_runner.mk
 endif
+ifeq ($(strip $(GAME_HUB_ENABLE_ZOMWAR)),1)
+include ./app/games/zomwar/zomwar.mk
+endif
+ifeq ($(strip $(GAME_HUB_ENABLE_ELEVEN_METER)),1)
+include ./app/games/eleven_meter/eleven_meter.mk
+endif
+ifeq ($(strip $(GAME_HUB_ENABLE_CAT_DOG)),1)
+include ./app/games/cat_dog/cat_dog.mk
+endif
+ifeq ($(strip $(GAME_HUB_ENABLE_MINI_CLOCK)),1)
+include ./app/games/mini_clock/mini_clock.mk
+endif
 ifeq ($(strip $(GAME_HUB_ENABLE_AUTO_SNAKE)),1)
 include ./app/games/auto_snake/auto_snake.mk
 endif

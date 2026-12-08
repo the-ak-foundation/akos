@@ -13,6 +13,7 @@
 #include "game_registry.h"
 
 #include "game_menu_icons.h"
+#include "game_manager.h"
 
 #if GAME_HUB_ENABLE_HOLLOW
 #include "hollow_game.h"
@@ -42,6 +43,19 @@
 
 #if GAME_HUB_ENABLE_DINO_RUNNER
 #include "dino_game.h"
+#endif
+
+#if GAME_HUB_ENABLE_ZOMWAR
+#include "zomwar_game.h"
+#endif
+#if GAME_HUB_ENABLE_ELEVEN_METER
+#include "eleven_meter_game.h"
+#endif
+#if GAME_HUB_ENABLE_CAT_DOG
+#include "cat_dog_game.h"
+#endif
+#if GAME_HUB_ENABLE_MINI_CLOCK
+#include "mini_clock_game.h"
 #endif
 
 #if GAME_HUB_ENABLE_AUTO_SNAKE
@@ -140,6 +154,22 @@ static bool game_town_map_wants_menu(const void *context) {
 *                                         LOCAL VARIABLES
 ==================================================================================================*/
 
+/* A game whose context does not fit is silently refused by the manager: fail the build instead. */
+#if GAME_HUB_ENABLE_ZOMWAR
+_Static_assert(sizeof(zomwar_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "Zomwar context too large");
+#endif
+#if GAME_HUB_ENABLE_ELEVEN_METER
+_Static_assert(sizeof(eleven_meter_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
+               "Eleven Meter context too large");
+#endif
+#if GAME_HUB_ENABLE_CAT_DOG
+_Static_assert(sizeof(cat_dog_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "Cat vs Dog context too large");
+#endif
+#if GAME_HUB_ENABLE_MINI_CLOCK
+_Static_assert(sizeof(mini_clock_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
+               "Mini Clock context too large");
+#endif
+
 static const game_entry_t game_table[] = {
 #if GAME_HUB_ENABLE_TOWN_MAP
     {"TOWN MAP", game_menu_icon_town_map, 16u, 16u, 2u, sizeof(town_map_game_t), town_map_game_init,
@@ -166,7 +196,7 @@ static const game_entry_t game_table[] = {
 #endif
 #if GAME_HUB_ENABLE_MAP3D
     {"3D MAP", game_menu_icon_map3d, 16u, 16u, 2u, sizeof(map3d_game_t), map3d_game_init,
-     map3d_game_deinit, map3d_game_update, map3d_game_draw, NULL, NULL},
+     map3d_game_deinit, map3d_game_update, map3d_game_draw, NULL, map3d_game_wants_menu},
 #endif
 #if GAME_HUB_ENABLE_BLOCK_STACK
     {"BLOCK STACK", game_menu_icon_block_stack, 16u, 16u, 2u, sizeof(block_stack_game_t),
@@ -176,6 +206,24 @@ static const game_entry_t game_table[] = {
 #if GAME_HUB_ENABLE_DINO_RUNNER
     {"T-REX", game_menu_icon_dino_runner, 16u, 16u, 2u, sizeof(dino_game_t), dino_game_init,
      dino_game_deinit, dino_game_update, dino_game_draw, NULL, game_dino_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_ZOMWAR
+    {"ZOMWAR", game_menu_icon_zomwar, 16u, 16u, 2u, sizeof(zomwar_game_t), zomwar_game_init,
+     zomwar_game_deinit, zomwar_game_update, zomwar_game_draw, NULL, zomwar_game_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_ELEVEN_METER
+    {"ELEVEN METER", game_menu_icon_eleven_meter, 16u, 16u, 2u, sizeof(eleven_meter_game_t),
+     eleven_meter_game_init, eleven_meter_game_deinit, eleven_meter_game_update,
+     eleven_meter_game_draw, NULL, eleven_meter_game_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_CAT_DOG
+    {"CAT VS DOG", game_menu_icon_cat_dog, 16u, 16u, 2u, sizeof(cat_dog_game_t), cat_dog_game_init,
+     cat_dog_game_deinit, cat_dog_game_update, cat_dog_game_draw, NULL, cat_dog_game_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_MINI_CLOCK
+    {"MINI CLOCK", game_menu_icon_mini_clock, 16u, 16u, 2u, sizeof(mini_clock_game_t),
+     mini_clock_game_init, mini_clock_game_deinit, mini_clock_game_update, mini_clock_game_draw,
+     NULL, mini_clock_game_wants_menu},
 #endif
 #if GAME_HUB_ENABLE_AUTO_SNAKE
     {"AUTO SNAKE", game_menu_icon_auto_snake, 16u, 16u, 2u, sizeof(auto_snake_game_t),
