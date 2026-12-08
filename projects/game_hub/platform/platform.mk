@@ -28,7 +28,3 @@ include ./platform/oled/oled.mk
 include ./platform/uart/uart.mk
 include ./platform/buzzer/buzzer.mk
 include ./platform/eeprom/eeprom.mk
-# The PCF85063A RTC is only used by Mini Clock.
-ifeq ($(strip $(GAME_HUB_ENABLE_MINI_CLOCK)),1)
-include ./platform/rtc/rtc.mk
-endif

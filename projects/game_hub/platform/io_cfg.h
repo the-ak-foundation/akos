@@ -82,12 +82,6 @@ extern "C" {
 #define OLED_RES_IO_PORT   (GPIOA)
 #define OLED_RES_IO_CLOCK  (RCC_AHBENR_GPIOAEN)
 
-/* External RTC (PCF85063A) software-I2C pins on the Qwiic/Grove connector: SCL PB6, SDA PB7. */
-#define RTC_SCL_IO_PIN   (6u)
-#define RTC_SDA_IO_PIN   (7u)
-#define RTC_I2C_IO_PORT  (GPIOB)
-#define RTC_I2C_IO_CLOCK (RCC_AHBENR_GPIOBEN)
-
 /* USART1 console: TX PA9, RX PA10, alternate function 7. */
 #define UART1_TX_IO_PIN (9u)
 #define UART1_RX_IO_PIN (10u)

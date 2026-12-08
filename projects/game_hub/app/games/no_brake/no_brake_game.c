@@ -76,8 +76,7 @@
 #define NB_MENU_VISIBLE     (3u)
 #define NB_MENU_ITEM_HEIGHT (22)
 
-/* EEPROM: after Zomwar (0x0010, 0x0100), Cat vs Dog (0x0200), Eleven Meter (0x0300) and Mini
- * Clock (0x0400 - 0x04FF). */
+/* EEPROM: after Zomwar (0x0010, 0x0100), Cat vs Dog (0x0200) and Eleven Meter (0x0300). */
 #define NB_EEPROM_ADDR  (0x0500u)
 #define NB_EEPROM_MAGIC (0x6E62726Bu)
 
