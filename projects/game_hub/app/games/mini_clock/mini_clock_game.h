@@ -168,6 +168,7 @@ typedef struct {
     uint8_t input_previous;
     uint8_t long_fired;
     bool mode_combined;
+    bool mode_used;             /* Mode was part of a combo or a long press */
     bool menu_animating;
     bool world_animating;
     bool help;

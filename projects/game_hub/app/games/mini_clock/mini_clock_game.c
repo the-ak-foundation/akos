@@ -1976,7 +1976,10 @@ static void mc_handle_event(mini_clock_game_t *game, uint8_t event) {
 }
 
 /* Same events as the AK button driver: a press, a 2 s long press, and Up/Down pressed while
- * Mode is held. */
+ * Mode is held. One change from the original: Mode fires when it is released, and only when it
+ * was not used for a combo or a long press. The original fired Mode on press, so a combo or a
+ * long press always ran the Mode action first (the timer started before Mode + Up could pick a
+ * field, and holding Mode in the calendar month opened the day list and then deleted an event). */
 static uint8_t mc_button_events(mini_clock_game_t *game, uint8_t input_state, uint32_t elapsed_ms) {
     static const uint8_t inputs[3] = {GAME_INPUT_UP, GAME_INPUT_DOWN, GAME_INPUT_MODE};
     static const uint8_t long_events[3] = {MC_EV_LONG_UP, MC_EV_LONG_DOWN, MC_EV_LONG_MODE};
@@ -1999,20 +2002,29 @@ static uint8_t mc_button_events(mini_clock_game_t *game, uint8_t input_state, ui
         if ((game->hold_ms[button] >= MC_LONG_PRESS_MS) && ((game->long_fired & bit) == 0u)) {
             game->long_fired |= bit;
             events |= long_events[button];
+            if (button == MC_BUTTON_MODE) {
+                game->mode_used = true;
+            }
         }
     }
     if ((pressed & GAME_INPUT_MODE) != 0u) {
-        events |= MC_EV_MODE;
         game->mode_combined = true;
-    }
-    if ((released & GAME_INPUT_MODE) != 0u) {
-        game->mode_combined = false;
+        game->mode_used = false;
     }
     if ((pressed & GAME_INPUT_UP) != 0u) {
         events |= game->mode_combined ? MC_EV_MODE_UP : MC_EV_UP;
     }
     if ((pressed & GAME_INPUT_DOWN) != 0u) {
         events |= game->mode_combined ? MC_EV_MODE_DOWN : MC_EV_DOWN;
+    }
+    if ((events & (MC_EV_MODE_UP | MC_EV_MODE_DOWN)) != 0u) {
+        game->mode_used = true;
+    }
+    if ((released & GAME_INPUT_MODE) != 0u) {
+        if (game->mode_combined && !game->mode_used) {
+            events |= MC_EV_MODE;
+        }
+        game->mode_combined = false;
     }
     return events;
 }
