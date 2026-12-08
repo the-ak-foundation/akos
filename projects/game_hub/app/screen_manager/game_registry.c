@@ -57,8 +57,14 @@
 #if GAME_HUB_ENABLE_NO_BRAKE
 #include "no_brake_game.h"
 #endif
-#if GAME_HUB_ENABLE_MINI_CLOCK
-#include "mini_clock_game.h"
+#if GAME_HUB_ENABLE_PIG_FURY
+#include "pig_fury_game.h"
+#endif
+#if GAME_HUB_ENABLE_IN_THE_DEPTH
+#include "in_the_depth_game.h"
+#endif
+#if GAME_HUB_ENABLE_PANDA_JUMP
+#include "panda_jump_game.h"
 #endif
 
 #if GAME_HUB_ENABLE_AUTO_SNAKE
@@ -171,9 +177,16 @@ _Static_assert(sizeof(cat_dog_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "Cat vs Dog 
 #if GAME_HUB_ENABLE_NO_BRAKE
 _Static_assert(sizeof(no_brake_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "No Brake context too large");
 #endif
-#if GAME_HUB_ENABLE_MINI_CLOCK
-_Static_assert(sizeof(mini_clock_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
-               "Mini Clock context too large");
+#if GAME_HUB_ENABLE_PIG_FURY
+_Static_assert(sizeof(pig_fury_game_t) <= GAME_MANAGER_CONTEXT_SIZE, "Pig Fury context too large");
+#endif
+#if GAME_HUB_ENABLE_IN_THE_DEPTH
+_Static_assert(sizeof(in_the_depth_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
+               "In The Depth context too large");
+#endif
+#if GAME_HUB_ENABLE_PANDA_JUMP
+_Static_assert(sizeof(panda_jump_game_t) <= GAME_MANAGER_CONTEXT_SIZE,
+               "Panda Jump context too large");
 #endif
 
 static const game_entry_t game_table[] = {
@@ -230,10 +243,20 @@ static const game_entry_t game_table[] = {
     {"NO BRAKE", game_menu_icon_no_brake, 16u, 16u, 2u, sizeof(no_brake_game_t), no_brake_game_init,
      no_brake_game_deinit, no_brake_game_update, no_brake_game_draw, NULL, no_brake_game_wants_menu},
 #endif
-#if GAME_HUB_ENABLE_MINI_CLOCK
-    {"MINI CLOCK", game_menu_icon_mini_clock, 16u, 16u, 2u, sizeof(mini_clock_game_t),
-     mini_clock_game_init, mini_clock_game_deinit, mini_clock_game_update, mini_clock_game_draw,
-     NULL, mini_clock_game_wants_menu},
+#if GAME_HUB_ENABLE_PIG_FURY
+    {"PIG FURY", game_menu_icon_pig_fury, 16u, 16u, 2u, sizeof(pig_fury_game_t),
+     pig_fury_game_init, pig_fury_game_deinit, pig_fury_game_update, pig_fury_game_draw, NULL,
+     pig_fury_game_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_IN_THE_DEPTH
+    {"IN THE DEPTH", game_menu_icon_in_the_depth, 16u, 16u, 2u, sizeof(in_the_depth_game_t),
+     in_the_depth_game_init, in_the_depth_game_deinit, in_the_depth_game_update,
+     in_the_depth_game_draw, NULL, in_the_depth_game_wants_menu},
+#endif
+#if GAME_HUB_ENABLE_PANDA_JUMP
+    {"PANDA JUMP", game_menu_icon_panda_jump, 16u, 16u, 2u, sizeof(panda_jump_game_t),
+     panda_jump_game_init, panda_jump_game_deinit, panda_jump_game_update, panda_jump_game_draw,
+     NULL, panda_jump_game_wants_menu},
 #endif
 #if GAME_HUB_ENABLE_AUTO_SNAKE
     {"AUTO SNAKE", game_menu_icon_auto_snake, 16u, 16u, 2u, sizeof(auto_snake_game_t),

@@ -32,8 +32,14 @@ endif
 ifeq ($(strip $(GAME_HUB_ENABLE_NO_BRAKE)),1)
 include ./app/games/no_brake/no_brake.mk
 endif
-ifeq ($(strip $(GAME_HUB_ENABLE_MINI_CLOCK)),1)
-include ./app/games/mini_clock/mini_clock.mk
+ifeq ($(strip $(GAME_HUB_ENABLE_PIG_FURY)),1)
+include ./app/games/pig_fury/pig_fury.mk
+endif
+ifeq ($(strip $(GAME_HUB_ENABLE_IN_THE_DEPTH)),1)
+include ./app/games/in_the_depth/in_the_depth.mk
+endif
+ifeq ($(strip $(GAME_HUB_ENABLE_PANDA_JUMP)),1)
+include ./app/games/panda_jump/panda_jump.mk
 endif
 ifeq ($(strip $(GAME_HUB_ENABLE_AUTO_SNAKE)),1)
 include ./app/games/auto_snake/auto_snake.mk
