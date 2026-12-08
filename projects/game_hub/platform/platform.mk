@@ -27,3 +27,5 @@ LINKER_SCRIPT := $(PLATFORM_ROOT)/linker.ld
 include ./platform/oled/oled.mk
 include ./platform/uart/uart.mk
 include ./platform/buzzer/buzzer.mk
+include ./platform/eeprom/eeprom.mk
+include ./platform/rtc/rtc.mk

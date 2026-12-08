@@ -42,3 +42,11 @@ bool display_present(void) {
 bool display_set_power(bool on) {
     return oled_set_power(on);
 }
+
+bool display_set_invert(bool invert) {
+    return oled_set_invert(invert);
+}
+
+bool display_set_contrast(uint8_t level) {
+    return oled_set_contrast(level);
+}

@@ -14,6 +14,7 @@
 *                                          INCLUDE FILES
 ==================================================================================================*/
 #include <stdbool.h>
+#include <stdint.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -25,6 +26,8 @@ extern "C" {
 bool display_init(void);
 bool display_present(void);
 bool display_set_power(bool on);
+bool display_set_invert(bool invert);
+bool display_set_contrast(uint8_t level);
 
 #ifdef __cplusplus
 }

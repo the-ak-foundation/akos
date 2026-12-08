@@ -43,6 +43,22 @@ void gfx_draw_text(uint8_t x, uint8_t y, const char *text, uint8_t size, bool fo
 void gfx_draw_number(uint8_t x, uint8_t y, uint32_t value, uint8_t size, bool foreground,
                      bool background);
 void gfx_draw_rect(uint8_t x, uint8_t y, uint8_t width, uint8_t height, bool on);
+void gfx_draw_line(int16_t x0, int16_t y0, int16_t x1, int16_t y1, bool on);
+void gfx_draw_round_rect(int16_t x, int16_t y, int16_t width, int16_t height, int16_t radius,
+                         bool on);
+void gfx_fill_round_rect(int16_t x, int16_t y, int16_t width, int16_t height, int16_t radius,
+                         bool on);
+void gfx_draw_circle(int16_t x, int16_t y, int16_t radius, bool on);
+void gfx_fill_circle(int16_t x, int16_t y, int16_t radius, bool on);
+void gfx_draw_triangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2,
+                       bool on);
+void gfx_fill_triangle(int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t x2, int16_t y2,
+                       bool on);
+/* Row-major, MSB-first bitmap (Adafruit GFX drawBitmap format), clipped to the screen. */
+void gfx_draw_bitmap_rows(int16_t x, int16_t y, const uint8_t *bitmap, int16_t width,
+                          int16_t height, bool on);
+void gfx_draw_text_at(int16_t x, int16_t y, const char *text, uint8_t size, bool foreground);
+void gfx_draw_number_at(int16_t x, int16_t y, int32_t value, uint8_t size, bool foreground);
 
 #ifdef __cplusplus
 }

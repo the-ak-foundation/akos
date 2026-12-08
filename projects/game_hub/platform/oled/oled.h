@@ -41,6 +41,10 @@ bool oled_init(void);
  */
 bool oled_present(const uint8_t *buffer, size_t size);
 bool oled_set_power(bool on);
+/** Invert every pixel in the controller (no framebuffer change). */
+bool oled_set_invert(bool invert);
+/** Set the contrast (brightness) level, 0x00 to 0xFF. */
+bool oled_set_contrast(uint8_t level);
 
 #ifdef __cplusplus
 }

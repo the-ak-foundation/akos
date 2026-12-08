@@ -140,3 +140,11 @@ bool oled_present(const uint8_t *buffer, size_t size) {
 bool oled_set_power(bool on) {
     return oled_write_command(on ? 0xAFu : 0xAEu);
 }
+
+bool oled_set_invert(bool invert) {
+    return oled_write_command(invert ? 0xA7u : 0xA6u);
+}
+
+bool oled_set_contrast(uint8_t level) {
+    return oled_write_command(0x81u) && oled_write_command(level);
+}
