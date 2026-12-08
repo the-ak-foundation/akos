@@ -42,10 +42,13 @@ typedef struct {
     uint16_t simulation_accumulator_ms;
     uint16_t map_hold_ms;
     uint16_t map_blink_ms;
+    uint16_t exit_hold_ms;
     int8_t angular_velocity;
     uint8_t angle;
     bool map_visible;
     bool map_hold_latched;
+    bool exit_armed;
+    bool return_to_menu;
 } map3d_game_t;
 
 /*==================================================================================================
@@ -55,6 +58,7 @@ void map3d_game_init(void *context, uint32_t seed);
 void map3d_game_deinit(void *context);
 void map3d_game_update(void *context, uint8_t input_state, uint32_t elapsed_ms);
 void map3d_game_draw(const void *context);
+bool map3d_game_wants_menu(const void *context);
 
 #ifdef __cplusplus
 }

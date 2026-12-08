@@ -33,6 +33,7 @@
 #define MAP3D_TURN_SPEED    (3)
 #define MAP3D_MAP_HOLD_MS   (2000u)
 #define MAP3D_MAP_BLINK_MS  (600u)
+#define MAP3D_EXIT_HOLD_MS  (1000u)
 #define MAP3D_NEAR_PLANE    (65)
 #define MAP3D_CLIP_PLANE    (32)
 #define MAP3D_HORIZON       (32)
@@ -215,7 +216,24 @@ void map3d_game_update(void *context, uint8_t input_state, uint32_t elapsed_ms) 
             }
             return;
         }
-        if (input_state != 0u) {
+        /* Hold Up on the map to go back to the Game Hub; a short tap closes the map. */
+        if (game->exit_armed) {
+            if ((input_state & GAME_INPUT_UP) != 0u) {
+                game->exit_hold_ms = (uint16_t)(game->exit_hold_ms + elapsed_ms);
+                if (game->exit_hold_ms >= MAP3D_EXIT_HOLD_MS) {
+                    game->return_to_menu = true;
+                }
+            } else {
+                game->exit_armed = false;
+                game->map_visible = false;
+                game->simulation_accumulator_ms = 0u;
+            }
+            return;
+        }
+        if (input_state == GAME_INPUT_UP) {
+            game->exit_armed = true;
+            game->exit_hold_ms = 0u;
+        } else if (input_state != 0u) {
             game->map_visible = false;
             game->simulation_accumulator_ms = 0u;
         }
@@ -452,6 +470,14 @@ static void map3d_draw_overview(const map3d_game_t *game) {
                       (uint8_t)(origin_y + player_y * scale), scale, scale, false);
         map3d_draw_player_marker(center_x, center_y);
     }
+
+    /* Controls on the free space left and right of the map */
+    gfx_draw_text_at(8, 20, "HOLD", 1u, true);
+    gfx_draw_text_at(14, 30, "UP", 1u, true);
+    gfx_draw_text_at(8, 40, "EXIT", 1u, true);
+    gfx_draw_text_at(98, 20, "TAP", 1u, true);
+    gfx_draw_text_at(98, 30, "KEY", 1u, true);
+    gfx_draw_text_at(95, 40, "BACK", 1u, true);
 }
 
 /*==================================================================================================
@@ -478,4 +504,10 @@ void map3d_game_draw(const void *context) {
             map3d_draw_cell(game, x, y, depth);
         }
     }
+}
+
+bool map3d_game_wants_menu(const void *context) {
+    const map3d_game_t *game = (const map3d_game_t *)context;
+
+    return (game != NULL) && game->return_to_menu;
 }
