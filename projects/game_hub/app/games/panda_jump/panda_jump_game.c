@@ -12,8 +12,8 @@
  * 2022 AK Foundation). The panda, bugs and arrows were separate AK tasks driven by a 100 ms
  * display timer; here they run in the same order on one 100 ms tick. Mode climbs when it is
  * tapped and slides down when it is held for 200 ms, as with the original long press. Changes
- * from the original: sound is on by default, the welcome and idle screens are left out, and Exit
- * returns to the Game Hub. Settings and the top three scores are kept in EEPROM.
+ * from the original: the welcome and idle screens are left out, and Exit returns to the Game Hub.
+ * Settings and the top three scores are kept in EEPROM.
  */
 
 /*==================================================================================================
@@ -130,7 +130,7 @@ static void pj_record_read(panda_jump_game_t *game) {
         memset(&game->record, 0, sizeof(game->record));
         game->record.magic = PJ_EEPROM_MAGIC;
         game->record.difficulty = 1u;
-        game->record.sound = 1u;
+        game->record.sound = 0u;
         game->record.time_limit = 1u;
     }
 }

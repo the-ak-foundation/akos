@@ -15,7 +15,7 @@
  * - the top three scores only take a new score that beats one of them;
  * - a nuke only blows up bombs and spikes that are on screen;
  * - the sinking tune plays once instead of on every frame;
- * - sound is on by default, the welcome screen is left out, and Exit returns to the Game Hub.
+ * - the welcome screen is left out, and Exit returns to the Game Hub.
  * Settings and the top three scores are kept in EEPROM.
  */
 
@@ -213,7 +213,7 @@ static void itd_record_read(in_the_depth_game_t *game) {
         (game->record.speed > 2u) || (game->record.sound > 1u)) {
         memset(&game->record, 0, sizeof(game->record));
         game->record.magic = ITD_EEPROM_MAGIC;
-        game->record.sound = 1u;
+        game->record.sound = 0u;
     }
 }
 
